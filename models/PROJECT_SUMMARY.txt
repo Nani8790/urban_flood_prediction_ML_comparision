@@ -1,0 +1,44 @@
+
+PROJECT FINAL SUMMARY
+=====================
+
+Title: Comparative Evaluation of Machine Learning and Deep Learning Models 
+       for 6-Hour Ahead Urban Flood Forecasting
+
+Research Question: How do Random Forest, SVM, and LSTM compare in F1-score 
+                   and ROC-AUC when forecasting floods 6 hours
+                   in advance using hourly river and weather sensor data?
+
+DATASET
+-------
+Sources       : Met Éireann (Dublin Airport hourly weather, 1992-2022)
+                OPW Leixlip Station 09001 (15-min water level, 1956-2026)
+Final dataset : 252,839 hourly records over 30 years
+Features      : 32 meteorological + temporal features (water level features
+                excluded to prevent autocorrelation-driven trivial prediction)
+Target        : flood_in_6h (binary, P95 water level threshold = 28.05 m)
+Class balance : 95% no-flood / 5% flood (1:19 imbalance)
+
+KEY RESULTS (TEST SET, 2017-2022)
+---------------------------------
+Random Forest : F1 = 0.5390 | ROC-AUC = 0.9316
+SVM           : F1 = 0.3807 | ROC-AUC = 0.8871
+LSTM          : F1 = 0.3554 | ROC-AUC = 0.9416
+
+After threshold tuning:
+LSTM achieves F1 = 0.5551 at threshold 0.95
+matching Random Forest's tuned F1 = 0.5441.
+
+KEY FINDINGS
+------------
+1. RF achieves the highest absolute F1 but shows substantial overfitting
+   (train-test gap = 0.30); preferable for in-domain forecasting.
+2. LSTM achieves the highest recall (86.6%) and lowest miss rate (13.4%);
+   preferable for safety-critical early warning where missed floods are 
+   far costlier than false alarms.
+3. SVM is dominated by both alternatives across all metrics, attributed
+   to its training on a 30K stratified subsample due to O(n^2) scaling.
+4. Strongest predictors are 48-hour cumulative rainfall, 24-hour rainfall
+   patterns, and sea-level pressure - consistent with Irish hydrology.
+5. Performance is strongly seasonal: F1 in winter >= 0.40 across all models;
+   summer test set contains no flood events.

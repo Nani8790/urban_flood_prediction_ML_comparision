@@ -1,0 +1,7 @@
+{
+  "rf_train_time_seconds": 106.0913233757019,
+  "svm_train_time_seconds": 201.59505653381348,
+  "svm_subsample_size": 30000,
+  "lstm_train_time_seconds": 195.31116819381714,
+  "lstm_epochs_completed": 6
+}
